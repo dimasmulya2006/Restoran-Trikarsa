@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-light text-primary antialiased selection:bg-secondary selection:text-white;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/60 backdrop-blur-md border border-primary/10 shadow-xl;
+  }
+
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-light text-light font-semibold py-2 px-6 rounded-md transition-all duration-300 shadow-lg shadow-primary/20 active:scale-95 text-sm tracking-wider uppercase;
+  }
+
+  .btn-secondary {
+    @apply bg-transparent hover:bg-primary/5 text-primary border border-primary/30 font-semibold py-2 px-6 rounded-md transition-all duration-300 active:scale-95 text-sm tracking-wider uppercase;
+  }
+
+  /* Badge status pesanan */
+  .badge-pending  { @apply bg-yellow-100 text-yellow-800; }
+  .badge-cooking  { @apply bg-secondary/20 text-secondary-dark; }
+  .badge-ready    { @apply bg-green-100  text-green-800;  }
+  .badge-done     { @apply bg-gray-200   text-gray-700;   }
+}
+
+/* Custom Scrollbar — Theme */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #3D251E; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #2A1711; }
+
+/* Hide scrollbar but keep scroll */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
